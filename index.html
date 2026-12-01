@@ -1,7 +1,28 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accounting 261 | Break-even practice</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f4eb;color:#173831;font:17px/1.55 system-ui,sans-serif}main{max-width:840px;margin:auto;padding:24px}section,header{padding:clamp(20px,4vw,38px);background:white;border:1px solid #ced8ce;border-radius:18px;margin:16px 0}header{background:#143f36;color:white}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(30px,6vw,52px);line-height:1.05}a{color:#126047;font-weight:bold}button,input{font:inherit;padding:9px;border:1px solid #829a90;border-radius:8px}button{cursor:pointer;background:#eaf2ec;color:#173831;margin:4px}label{display:block;margin:10px 0}input{width:8em;margin-left:8px}output{display:block;background:#edf4ed;padding:16px;border-radius:10px;white-space:pre-line}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d38219}
+*{box-sizing:border-box}
+:root{--ink:#123c32;--paper:#fffbeb;--lime:#e3ff73}
+body{margin:0;background:#a5bea3 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22280%22%20height%3D%22150%22%20viewBox%3D%220%200%20280%20150%22%3E%3Cg%20transform%3D%22rotate(-12%20140%2075)%22%20stroke%3D%22%2347775e%22%20fill%3D%22none%22%3E%3Crect%20x%3D%2224%22%20y%3D%2223%22%20width%3D%22232%22%20height%3D%22104%22%20rx%3D%224%22%20fill%3D%22%23c1d3ac%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%2228%22%20width%3D%22222%22%20height%3D%2294%22%20rx%3D%228%22%2F%3E%3Crect%20x%3D%2233%22%20y%3D%2232%22%20width%3D%22214%22%20height%3D%2286%22%20rx%3D%2212%22%2F%3E%3Cpath%20d%3D%22M59%2047h54m54%200h54M59%20103h54m54%200h54%22%20stroke-dasharray%3D%222%202%22%2F%3E%3Cellipse%20cx%3D%22140%22%20cy%3D%2275%22%20rx%3D%2236%22%20ry%3D%2238%22%2F%3E%3Cellipse%20cx%3D%22140%22%20cy%3D%2275%22%20rx%3D%2231%22%20ry%3D%2234%22%20stroke-dasharray%3D%221%202%22%2F%3E%3Cg%20fill%3D%22%2347775e%22%20stroke%3D%22none%22%20font-family%3D%22Georgia%2Cserif%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22140%22%20y%3D%2291%22%20font-size%3D%2251%22%3E%24%3C%2Ftext%3E%3Ctext%20x%3D%2266%22%20y%3D%2287%22%20font-size%3D%2232%22%3E1%3C%2Ftext%3E%3Ctext%20x%3D%22214%22%20y%3D%2287%22%20font-size%3D%2232%22%3E1%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") repeat;color:var(--ink);font:1.05rem/1.55 "Avenir Next",Avenir,system-ui,sans-serif}
+main{max-width:890px;margin:auto;padding:clamp(12px,4vw,42px)}
+header,section{background:var(--paper);padding:clamp(20px,4vw,40px);border:2px solid var(--ink);border-radius:16px;margin:0 0 22px;box-shadow:5px 6px 0 #183c31}
+header{background:#123c32;color:#fffdef;border-top:7px solid var(--lime)}
+header strong{color:var(--lime)}
+p{margin:0 0 .85em}p:last-child{margin-bottom:0}
+h1,h2{font-family:"Iowan Old Style",Georgia,serif;line-height:1.04;letter-spacing:-.045em;margin:0 0 .4em}
+h1{font-size:clamp(2.7rem,7vw,5rem)}h2{font-size:clamp(2rem,5vw,3.2rem)}
+h1+p,#count{font: bold .84rem/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+a{color:#125941;font-weight:750;text-underline-offset:4px}a:hover{color:#613920}
+button,input{font:inherit;border:2px solid var(--ink);border-radius:8px;color:var(--ink)}
+button{padding:12px 16px;background:#fffefa;cursor:pointer;font-weight:600}
+#answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#answers button{text-align:left}button:hover:enabled,#next{background:var(--lime)}button:disabled{cursor:default}
+#question{font-size:1.18rem;font-weight:600}#feedback:not(:empty){margin:18px 0;padding:12px 16px;border-left:5px solid #2b704f;background:#e2ecd2}
+label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #87978b}
+input{background:white;width:7em;max-width:42%;padding:7px 10px;font-variant-numeric:tabular-nums}
+output{display:block;margin-top:20px;padding:18px;background:var(--ink);color:var(--lime);border-radius:10px;white-space:pre-line;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #b54b17;outline-offset:3px}
+@media(max-width:600px){#answers{grid-template-columns:1fr}main{padding:14px}header,section{box-shadow:3px 4px 0 #183c31}}
 </style></head><body><main>
 <header>
 <p><strong>The problem:</strong> In Accounting 261, I get stuck picking a formula when a break-even question asks how many dollars a company needs to sell.</p>
