@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accounting 261 | Break-even practice</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f4eb;color:#173831;font:17px/1.55 system-ui,sans-serif}main{max-width:840px;margin:auto;padding:24px}section,header{padding:clamp(20px,4vw,38px);background:white;border:1px solid #ced8ce;border-radius:18px;margin:16px 0}header{background:#143f36;color:white}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(30px,6vw,52px);line-height:1.05}a{color:#126047;font-weight:bold}button,input{font:inherit;padding:9px;border:1px solid #829a90;border-radius:8px}button{cursor:pointer;background:#eaf2ec;color:#173831;margin:4px}label{display:block;margin:10px 0}input{width:8em;margin-left:8px}output{display:block;background:#edf4ed;padding:16px;border-radius:10px;white-space:pre-line}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d38219}
+</style></head><body><main>
+<header>
+<p><strong>The problem:</strong> [Paste your first line here.]</p>
+<p><strong>How I know it’s real:</strong> [Paste your evidence here.]</p>
+<p><strong>What “fixed” looks like:</strong> [Paste your goal here.]</p>
+</header>
+<section><h1>Break-even practice</h1><p>Accounting 261</p>
+<p><a href="#picker">Pick a formula</a> · Practice spotting which calculation a question asks for.</p>
+<p><a href="#calculator">Explore break-even</a> · Change one number and see how many sales it takes to cover costs.</p></section>
+<section id="picker"><h2>Pick a formula</h2><p id="count"></p><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p><button id="next" hidden>Next question</button></section>
+<section id="calculator"><h2>Explore break-even</h2><p>Try raising variable cost by $2. Predict what will happen to the number of units before you change it.</p>
+<label>Price per unit ($) <input id="price" type="number" min="0" step=".01" value="20"></label>
+<label>Variable cost per unit ($) <input id="variable" type="number" min="0" step=".01" value="12"></label>
+<label>Total fixed costs ($) <input id="fixed" type="number" min="0" step=".01" value="800"></label>
+<output id="result" aria-live="polite"></output></section>
+<section><h2>Did it work?</h2><p>How I used it: [Describe your actual study session.]</p><p>Did it fix the problem? [Compare your result with your goal.]</p><p>Tested by: [Classmate’s first name, what they noticed, and what you changed.]</p><p>What I decided vs. what AI built: [Describe each contribution.]</p></section></main>
+<script>
+const el=id=>document.getElementById(id);
+const formulas=['Price − variable cost per unit','Fixed costs ÷ contribution margin per unit','Fixed costs ÷ contribution margin ratio','Total contribution margin − fixed costs'];
+const items=[
+['Each shirt sells for $20 and costs $12 to make. How much does one sale contribute toward rent?',0,'“One sale” asks for contribution margin per unit. $20 − $12 = $8.'],
+['Rent is $800. Each shirt contributes $8. How many shirts cover rent?',1,'“How many shirts” asks for units. $800 ÷ $8 per shirt = 100 shirts.'],
+['Fixed costs are $800 and the contribution margin ratio is 40%. What sales revenue covers costs?',2,'“Sales revenue” asks for dollars. $800 ÷ 0.40 = $2,000 in sales.'],
+['This month total contribution margin is $960 and fixed costs are $800. What operating profit remains?',3,'The question already gives total contribution margin. $960 − $800 = $160 operating profit.'],
+['A café keeps $3 per drink after variable costs and pays $1,050 in fixed costs. How many drinks must it sell to break even?',1,'Divide dollars by dollars per drink. $1,050 ÷ $3 = 350 drinks.'],
+['A shop keeps 25 cents of each sales dollar after variable costs. What sales dollars cover $500 of fixed costs?',2,'25 cents per dollar is a 0.25 ratio. $500 ÷ 0.25 = $2,000 in sales.']];
+let position=0,score=0;
+function showQuestion(){
+ const [question,correct,reason]=items[position];
+ el('count').textContent='Question '+(position+1)+' of '+items.length;
+ el('question').textContent=question;el('feedback').textContent='';el('answers').replaceChildren();el('next').hidden=true;
+ formulas.forEach((formula,index)=>{
+ const button=document.createElement('button');button.textContent=formula;
+ button.onclick=()=>{const right=index===correct;if(right)score++;
+ el('feedback').textContent=(right?'Correct. ':'Use '+formulas[correct]+'. ')+reason;
+ for(const option of el('answers').children)option.disabled=true;
+ el('next').hidden=false;el('next').textContent=position===items.length-1?'Show score':'Next question';};
+ el('answers').append(button);});
+}
+el('next').onclick=()=>{position++;if(position===items.length){el('count').textContent='Complete';el('question').textContent='Score: '+score+' / '+items.length;el('answers').replaceChildren();el('feedback').textContent='';el('next').textContent='Practice again';}else{if(position>items.length){position=0;score=0;}showQuestion();}};
+showQuestion();
+const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+function calculate(){
+ const inputs=['price','variable','fixed'].map(el);
+ if(inputs.some(input=>input.value===''||!input.validity.valid)){el('result').textContent='Enter a nonnegative amount with up to two decimal places in every field.';return;}
+ const [price,variable,fixed]=inputs.map(input=>Math.round(input.valueAsNumber*100));
+ const margin=price-variable;
+ const first='Contribution per unit: '+money(price/100)+' − '+money(variable/100)+' = '+money(margin/100)+'.';
+ const detail=fixed===0?'At zero sales you already break even because fixed costs are zero.':margin<=0?'No sales volume can cover these fixed costs because each sale contributes zero or less.':'Break-even volume: '+money(fixed/100)+' ÷ '+money(margin/100)+' = '+(fixed/margin).toLocaleString('en-US',{maximumFractionDigits:4})+' units. Minimum whole units to cover costs: '+Math.ceil(fixed/margin)+'.';
+ el('result').textContent=first+'\n'+detail;
+}
+document.querySelectorAll('input').forEach(input=>input.addEventListener('input',calculate));calculate();
+</script></body></html>
